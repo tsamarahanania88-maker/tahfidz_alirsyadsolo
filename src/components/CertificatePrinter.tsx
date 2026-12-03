@@ -123,9 +123,9 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
 
   return (
     <div
-      className="certificate-page relative w-full bg-[#fbfaf5] text-slate-800 overflow-hidden shadow-2xl mx-auto select-none print:shadow-none print:m-0 print:border-none print:w-[286.5mm] print:h-[199.5mm] print:min-h-[199.5mm] print:max-h-[199.5mm]"
+      className="certificate-page relative w-full bg-[#fbfaf5] text-slate-800 overflow-hidden shadow-2xl mx-auto select-none print:shadow-none print:m-0 print:border-none print:w-[297mm] print:h-[210mm] print:min-h-[210mm] print:max-h-[210mm]"
       style={{
-        aspectRatio: "287 / 200",
+        aspectRatio: "297 / 210",
         boxSizing: "border-box",
       }}
     >
@@ -139,7 +139,7 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
         <defs>
           {/* Clip strictly inside the inner gold border */}
           <clipPath id={`certMicrodotClip-${uid}`}>
-            <rect x="108" y="117" width="2754" height="1866" />
+            <rect x="61" y="60" width="2848" height="1980" />
           </clipPath>
 
           {/* Fine Dual-Tone Security Microdot Stipple Matrix (1.8mm pitch, 0.27mm / 0.23mm diameter) */}
@@ -200,10 +200,10 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
 
         <g clipPath={`url(#certMicrodotClip-${uid})`}>
           {/* 1. Full-sheet Fine Microdot Matrix */}
-          <rect x="108" y="117" width="2754" height="1866" fill={`url(#certMicrodotGrid-${uid})`} />
+          <rect x="61" y="60" width="2848" height="1980" fill={`url(#certMicrodotGrid-${uid})`} />
 
           {/* 2. Subtle Diagonal Microdot Security Watermark */}
-          <rect x="108" y="117" width="2754" height="1866" fill={`url(#certMicrodotDiag-${uid})`} />
+          <rect x="61" y="60" width="2848" height="1980" fill={`url(#certMicrodotDiag-${uid})`} />
 
           {/* 3. Concentric Microdot Security Rosette framing the central watermark */}
           <g transform="translate(1485, 1050)">
@@ -277,12 +277,12 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
         {/* 1. Dot Grid Texture */}
         <rect width="1000" height="651.5" fill="url(#certDotPattern)" />
 
-        {/* 2. Outer Gold Border */}
+        {/* 2. Outer Gold Border (Closer to paper edge: ~3.5mm) */}
         <rect
-          x="24"
-          y="24"
-          width="952"
-          height="603.5"
+          x="12"
+          y="10"
+          width="976"
+          height="631.5"
           fill="none"
           stroke="#bda466"
           strokeWidth="2.4"
@@ -290,10 +290,10 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
 
         {/* 3. Inner Fine Gold Border */}
         <rect
-          x="35"
-          y="35"
-          width="930"
-          height="581.5"
+          x="20"
+          y="18"
+          width="960"
+          height="615.5"
           fill="none"
           stroke="#d8c593"
           strokeWidth="1.2"
@@ -335,7 +335,7 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
       </div>
 
       {/* ================= MAIN CERTIFICATE CONTENT CONTAINER ================= */}
-      <div className="cert-content-container relative z-10 h-full w-full flex flex-col justify-between pt-8 sm:pt-9 md:pt-10 px-6 sm:px-8 md:px-10 pb-7 sm:pb-9 md:pb-11 box-border">
+      <div className="cert-content-container relative z-10 h-full w-full flex flex-col justify-between pt-5 sm:pt-6 md:pt-7 px-5 sm:px-7 md:px-8 pb-5 sm:pb-7 md:pb-8 box-border">
         {/* HEADER SECTION (Nudged down slightly for breathing room from the top border) */}
         <div className="flex items-start justify-between gap-4 mt-1 sm:mt-1.5 md:mt-2">
           {/* Top-Left: Official Al-Irsyad School Identity Banner */}
@@ -732,14 +732,14 @@ export default function CertificatePrinter({
       <style>{`
         @page {
           size: 297mm 210mm; /* A4 Landscape (297 x 210 mm) */
-          margin: 5mm; /* Jarak margin presisi 0.5cm (5mm) atas, bawah, kanan, kiri */
+          margin: 0;
         }
         @media print {
           *, *:before, *:after {
             box-sizing: border-box !important;
           }
           html, body {
-            width: 100% !important;
+            width: 297mm !important;
             height: auto !important;
             min-height: 0 !important;
             max-height: none !important;
@@ -760,24 +760,24 @@ export default function CertificatePrinter({
           }
           .certificate-print-wrapper {
             display: block !important;
-            width: 100% !important;
+            width: 297mm !important;
             height: auto !important;
+            max-width: 297mm !important;
             margin: 0 !important;
             padding: 0 !important;
             background: transparent !important;
           }
           .certificate-print-page {
-            width: 286.5mm !important;
-            max-width: 100% !important;
-            height: 199.5mm !important;
-            min-height: 199.5mm !important;
-            max-height: 199.5mm !important;
+            width: 297mm !important;
+            height: 209.5mm !important;
+            min-height: 209.5mm !important;
+            max-height: 209.5mm !important;
             box-sizing: border-box !important;
             page-break-inside: avoid !important;
             break-inside: avoid !important;
             page-break-after: always !important;
             break-after: page !important;
-            margin: 0 auto !important;
+            margin: 0 !important;
             padding: 0 !important;
             position: relative !important;
             overflow: hidden !important;
@@ -790,10 +790,10 @@ export default function CertificatePrinter({
             break-after: avoid !important;
           }
           .certificate-page {
-            width: 100% !important;
-            height: 199.5mm !important;
-            min-height: 199.5mm !important;
-            max-height: 199.5mm !important;
+            width: 297mm !important;
+            height: 209.5mm !important;
+            min-height: 209.5mm !important;
+            max-height: 209.5mm !important;
             box-sizing: border-box !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -807,28 +807,28 @@ export default function CertificatePrinter({
             print-color-adjust: exact !important;
           }
 
-          /* Exact element alignment to fit precisely inside 287mm x 200mm (A4 with 0.5cm margin) */
+          /* Exact element alignment to match preview 100% on 297mm x 210mm A4 */
           .certificate-page .cert-content-container {
             height: 100% !important;
-            max-height: 199.5mm !important;
-            padding-top: 13mm !important;
-            padding-left: 14.5mm !important;
-            padding-right: 14.5mm !important;
-            padding-bottom: 13mm !important;
+            max-height: 209.5mm !important;
+            padding-top: 9.5mm !important;
+            padding-left: 11mm !important;
+            padding-right: 11mm !important;
+            padding-bottom: 9.5mm !important;
             box-sizing: border-box !important;
             display: flex !important;
             flex-direction: column !important;
             justify-content: space-between !important;
           }
           .certificate-page .cert-watermark-img {
-            width: 168mm !important;
+            width: 175mm !important;
             max-width: 72% !important;
             max-height: 72% !important;
             opacity: 0.10 !important;
           }
           .certificate-page .cert-school-banner {
-            height: 15.8mm !important;
-            max-width: 92mm !important;
+            height: 16.5mm !important;
+            max-width: 95mm !important;
             object-fit: contain !important;
             object-position: left center !important;
           }
@@ -839,15 +839,15 @@ export default function CertificatePrinter({
             margin: 1mm 0 !important;
           }
           .certificate-page .cert-school-addr {
-            font-size: 6.6pt !important;
+            font-size: 6.8pt !important;
             line-height: 1.1 !important;
             color: #475569 !important;
             margin-top: 0 !important;
           }
           .certificate-page .cert-program-logo {
-            height: 22mm !important;
+            height: 23mm !important;
             width: auto !important;
-            max-width: 82mm !important;
+            max-width: 85mm !important;
             margin-top: -0.5mm !important;
             object-fit: contain !important;
             object-position: right center !important;
@@ -855,36 +855,36 @@ export default function CertificatePrinter({
           .certificate-page .cert-body-center {
             margin-top: auto !important;
             margin-bottom: auto !important;
-            padding-top: 8.5mm !important;
-            padding-bottom: 1.5mm !important;
+            padding-top: 11mm !important;
+            padding-bottom: 2mm !important;
           }
           .certificate-page .cert-title {
-            font-size: 44pt !important;
+            font-size: 46pt !important;
             line-height: 1.05 !important;
             font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif !important;
             color: #0a5c36 !important;
           }
           .certificate-page .cert-subtitle {
-            font-size: 12.5pt !important;
+            font-size: 13pt !important;
             margin-top: 3px !important;
           }
           .certificate-page .cert-student-name {
-            font-size: 27pt !important;
+            font-size: 28pt !important;
             line-height: 1.15 !important;
             font-weight: 900 !important;
             text-transform: uppercase !important;
           }
           .certificate-page .cert-student-underline {
-            width: 310px !important;
+            width: 320px !important;
             margin-top: 5px !important;
           }
           .certificate-page .cert-details {
-            font-size: 12pt !important;
-            line-height: 1.38 !important;
+            font-size: 12.5pt !important;
+            line-height: 1.4 !important;
             margin-top: 4px !important;
           }
           .certificate-page .cert-ribbon-wrapper {
-            padding-top: 7px !important;
+            padding-top: 8px !important;
             display: flex !important;
             justify-content: center !important;
             align-items: center !important;
@@ -896,19 +896,19 @@ export default function CertificatePrinter({
             position: relative !important;
           }
           .certificate-page .cert-ribbon-wing {
-            height: 34px !important;
-            width: 42px !important;
+            height: 36px !important;
+            width: 44px !important;
             display: block !important;
           }
           .certificate-page .cert-wing-left {
-            margin-right: -23px !important;
+            margin-right: -24px !important;
           }
           .certificate-page .cert-wing-right {
-            margin-left: -23px !important;
+            margin-left: -24px !important;
           }
           .certificate-page .cert-ribbon-pill {
-            height: 34px !important;
-            padding: 0 30px !important;
+            height: 36px !important;
+            padding: 0 32px !important;
             background-color: #ffffff !important;
             border: 2.5px solid #0a5c36 !important;
             border-radius: 9999px !important;
@@ -920,13 +920,13 @@ export default function CertificatePrinter({
             box-shadow: none !important;
           }
           .certificate-page .cert-ribbon-text {
-            font-size: 12pt !important;
+            font-size: 12.5pt !important;
             font-weight: 800 !important;
           }
           .certificate-page .cert-footer {
             margin-top: auto !important;
             padding-top: 0 !important;
-            margin-bottom: 3.5mm !important;
+            margin-bottom: 5mm !important;
           }
           .certificate-page .cert-footer-grid {
             display: grid !important;
@@ -935,30 +935,30 @@ export default function CertificatePrinter({
             align-items: flex-end !important;
           }
           .certificate-page .cert-sig-spacer {
-            height: 16px !important;
+            height: 18px !important;
           }
           .certificate-page .cert-sig-role {
-            font-size: 11pt !important;
+            font-size: 11.5pt !important;
             font-weight: 700 !important;
             line-height: 1.15 !important;
           }
           .certificate-page .cert-sig-box {
-            height: 20mm !important;
+            height: 22mm !important;
           }
           .certificate-page .cert-sig-name {
-            font-size: 11.5pt !important;
+            font-size: 12pt !important;
             font-weight: 800 !important;
-            min-width: 170px !important;
+            min-width: 175px !important;
             border-bottom: 2px solid rgba(15, 23, 42, 0.8) !important;
             padding-bottom: 2px !important;
           }
           .certificate-page .cert-sig-nik {
-            font-size: 11pt !important;
+            font-size: 11.5pt !important;
             font-weight: 600 !important;
             margin-top: 2px !important;
           }
           .certificate-page .cert-date-text {
-            font-size: 11pt !important;
+            font-size: 11.5pt !important;
             font-weight: 700 !important;
             margin-bottom: 3px !important;
           }
@@ -986,7 +986,7 @@ export default function CertificatePrinter({
               <h1 className="text-sm font-bold text-white flex items-center gap-2">
                 Cetak Piagam / Sertifikat Tasmi' Tahfidz
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold">
-                  A4 Landscape &bull; Margin 0,5 cm
+                  A4 Landscape
                 </span>
               </h1>
               <p className="text-xs text-slate-400">
@@ -1352,8 +1352,8 @@ export default function CertificatePrinter({
               </div>
             </div>
 
-            {/* LIVE SCREEN PREVIEW (With 0.5cm white paper margin mat) */}
-            <div className="no-print rounded-xl overflow-hidden shadow-2xl border border-slate-700 bg-white p-2 sm:p-3">
+            {/* LIVE SCREEN PREVIEW */}
+            <div className="no-print rounded-xl overflow-hidden shadow-2xl border border-slate-700 bg-white">
               {activeStudent ? (
                 <CertificateDocument data={buildCertData(activeStudent)} />
               ) : (
