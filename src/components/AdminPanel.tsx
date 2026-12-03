@@ -1338,7 +1338,7 @@ export default function AdminPanel({
           )}
 
           {/* Copyright Footer */}
-          <div className="no-print print:hidden pt-8 border-t border-slate-200/60 text-center text-[11.5px] text-slate-400 font-medium tracking-wide">
+          <div className="pt-8 border-t border-slate-200/60 text-center text-[11.5px] text-slate-400 font-medium tracking-wide">
             Copyright © 2026 HUMAS SMP AL IRSYAD SURAKARTA
           </div>
         </div>

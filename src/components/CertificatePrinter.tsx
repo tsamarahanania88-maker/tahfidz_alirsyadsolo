@@ -139,7 +139,7 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
         <defs>
           {/* Clip strictly inside the inner gold border */}
           <clipPath id={`certMicrodotClip-${uid}`}>
-            <rect x="61" y="60" width="2848" height="1980" />
+            <rect x="108" y="117" width="2754" height="1866" />
           </clipPath>
 
           {/* Fine Dual-Tone Security Microdot Stipple Matrix (1.8mm pitch, 0.27mm / 0.23mm diameter) */}
@@ -200,10 +200,10 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
 
         <g clipPath={`url(#certMicrodotClip-${uid})`}>
           {/* 1. Full-sheet Fine Microdot Matrix */}
-          <rect x="61" y="60" width="2848" height="1980" fill={`url(#certMicrodotGrid-${uid})`} />
+          <rect x="108" y="117" width="2754" height="1866" fill={`url(#certMicrodotGrid-${uid})`} />
 
           {/* 2. Subtle Diagonal Microdot Security Watermark */}
-          <rect x="61" y="60" width="2848" height="1980" fill={`url(#certMicrodotDiag-${uid})`} />
+          <rect x="108" y="117" width="2754" height="1866" fill={`url(#certMicrodotDiag-${uid})`} />
 
           {/* 3. Concentric Microdot Security Rosette framing the central watermark */}
           <g transform="translate(1485, 1050)">
@@ -277,12 +277,12 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
         {/* 1. Dot Grid Texture */}
         <rect width="1000" height="651.5" fill="url(#certDotPattern)" />
 
-        {/* 2. Outer Gold Border (Closer to paper edge: ~3.5mm) */}
+        {/* 2. Outer Gold Border */}
         <rect
-          x="12"
-          y="10"
-          width="976"
-          height="631.5"
+          x="24"
+          y="24"
+          width="952"
+          height="603.5"
           fill="none"
           stroke="#bda466"
           strokeWidth="2.4"
@@ -290,10 +290,10 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
 
         {/* 3. Inner Fine Gold Border */}
         <rect
-          x="20"
-          y="18"
-          width="960"
-          height="615.5"
+          x="35"
+          y="35"
+          width="930"
+          height="581.5"
           fill="none"
           stroke="#d8c593"
           strokeWidth="1.2"
@@ -335,7 +335,7 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
       </div>
 
       {/* ================= MAIN CERTIFICATE CONTENT CONTAINER ================= */}
-      <div className="cert-content-container relative z-10 h-full w-full flex flex-col justify-between pt-5 sm:pt-6 md:pt-7 px-5 sm:px-7 md:px-8 pb-5 sm:pb-7 md:pb-8 box-border">
+      <div className="cert-content-container relative z-10 h-full w-full flex flex-col justify-between pt-8 sm:pt-9 md:pt-10 px-6 sm:px-8 md:px-10 pb-7 sm:pb-9 md:pb-11 box-border">
         {/* HEADER SECTION (Nudged down slightly for breathing room from the top border) */}
         <div className="flex items-start justify-between gap-4 mt-1 sm:mt-1.5 md:mt-2">
           {/* Top-Left: Official Al-Irsyad School Identity Banner */}
@@ -740,14 +740,14 @@ export default function CertificatePrinter({
           }
           html, body {
             width: 297mm !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
+            height: 210mm !important;
+            max-width: 297mm !important;
+            max-height: 210mm !important;
             margin: 0 !important;
             padding: 0 !important;
             background: #ffffff !important;
             background-color: #ffffff !important;
-            overflow: visible !important;
+            overflow: hidden !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
@@ -761,17 +761,18 @@ export default function CertificatePrinter({
           .certificate-print-wrapper {
             display: block !important;
             width: 297mm !important;
-            height: auto !important;
+            height: 210mm !important;
             max-width: 297mm !important;
+            max-height: 210mm !important;
             margin: 0 !important;
             padding: 0 !important;
             background: transparent !important;
           }
           .certificate-print-page {
             width: 297mm !important;
-            height: 209.5mm !important;
-            min-height: 209.5mm !important;
-            max-height: 209.5mm !important;
+            height: 210mm !important;
+            min-height: 210mm !important;
+            max-height: 210mm !important;
             box-sizing: border-box !important;
             page-break-inside: avoid !important;
             break-inside: avoid !important;
@@ -791,9 +792,9 @@ export default function CertificatePrinter({
           }
           .certificate-page {
             width: 297mm !important;
-            height: 209.5mm !important;
-            min-height: 209.5mm !important;
-            max-height: 209.5mm !important;
+            height: 210mm !important;
+            min-height: 210mm !important;
+            max-height: 210mm !important;
             box-sizing: border-box !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -810,11 +811,11 @@ export default function CertificatePrinter({
           /* Exact element alignment to match preview 100% on 297mm x 210mm A4 */
           .certificate-page .cert-content-container {
             height: 100% !important;
-            max-height: 209.5mm !important;
-            padding-top: 9.5mm !important;
-            padding-left: 11mm !important;
-            padding-right: 11mm !important;
-            padding-bottom: 9.5mm !important;
+            max-height: 210mm !important;
+            padding-top: 13mm !important;
+            padding-left: 15mm !important;
+            padding-right: 15mm !important;
+            padding-bottom: 13mm !important;
             box-sizing: border-box !important;
             display: flex !important;
             flex-direction: column !important;

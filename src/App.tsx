@@ -276,7 +276,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 relative flex flex-col print:min-h-0 print:h-auto print:block print:bg-white">
+    <div className="min-h-screen bg-slate-50 text-slate-800 relative flex flex-col">
       {/* Main Routing Screen */}
       {!userRole ? (
         <LoginScreen
