@@ -413,75 +413,188 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
             </p>
           </div>
 
-          {/* PREDIKAT & JUMLAH HAFALAN NOTCHED RIBBON PILL */}
+          {/* PREDIKAT & JUMLAH HAFALAN 3D FOLDED RIBBON PILL */}
           <div className="cert-ribbon-wrapper pt-2 sm:pt-3 flex items-center justify-center">
-            <div className="cert-ribbon-container inline-flex items-center relative filter drop-shadow-[0_2px_4px_rgba(10,92,54,0.10)]">
-              {/* Left Ribbon Wing: Ekor pita melipat menyatu mulus ke balik lingkaran kapsul */}
+            <div className="cert-ribbon-container inline-flex items-start relative">
+              {/* Left 3D Folded Ribbon Wing */}
               <svg
-                className="cert-ribbon-wing cert-wing-left w-10 sm:w-12 md:w-14 h-10 sm:h-11 md:h-12 -mr-6 sm:-mr-7 md:-mr-8 z-0 select-none"
-                viewBox="0 0 48 38"
+                className="cert-ribbon-wing cert-wing-left w-[70px] sm:w-[76px] md:w-[84px] h-[45px] sm:h-[49px] md:h-[54px] -mr-[26px] sm:-mr-[29px] md:-mr-[32px] z-0 shrink-0 select-none"
+                viewBox="0 0 84 54"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                {/* Pita hijau utama dengan lekukan swallowtail tembus pandang */}
+                <defs>
+                  {/* Satin Emerald 3D Horizontal Depth Gradient */}
+                  <linearGradient id={`certRibLeftGrad-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#0f7c4a" />
+                    <stop offset="48%" stopColor="#0a5c36" />
+                    <stop offset="82%" stopColor="#064024" />
+                    <stop offset="100%" stopColor="#032615" />
+                  </linearGradient>
+                  {/* Top-to-Bottom Satin Sheen */}
+                  <linearGradient id={`certRibLeftSheen-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
+                    <stop offset="30%" stopColor="#ffffff" stopOpacity="0.03" />
+                    <stop offset="75%" stopColor="#000000" stopOpacity="0.06" />
+                    <stop offset="100%" stopColor="#000000" stopOpacity="0.22" />
+                  </linearGradient>
+                  {/* Metallic Gold Trim Gradient */}
+                  <linearGradient id={`certRibLeftGold-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#fde047" />
+                    <stop offset="45%" stopColor="#d4af37" />
+                    <stop offset="100%" stopColor="#926c15" />
+                  </linearGradient>
+                </defs>
+
+                {/* Soft Ground Shadow under stepped wing */}
                 <path
-                  d="M48 0H4L16 19L4 38H48V0Z"
-                  fill="#0a5c36"
+                  d="M 62 12 L 6 12 L 21 33 L 6 53.5 L 62 53.5 L 74 46 L 62 41 Z"
+                  fill="#032213"
+                  opacity="0.14"
                 />
-                {/* Bayangan lipatan pita (3D ribbon fold shadow) */}
+
+                {/* 3D Dark Underside Fold Triangle connecting stepped tail up behind capsule */}
                 <path
-                  d="M48 0L28 19L48 38V0Z"
-                  fill="#05361e"
-                  opacity="0.35"
+                  d="M 62 51 L 74 44 L 62 38 Z"
+                  fill="#022011"
                 />
-                {/* Garis aksen emas mewah khas Al-Irsyad */}
                 <path
-                  d="M48 2.5H7L16.5 19L7 35.5H48"
-                  stroke="#d4af37"
-                  strokeWidth="1.2"
+                  d="M 62 48 L 71 43.5"
+                  stroke="#926c15"
+                  strokeWidth="1"
+                  strokeLinecap="round"
+                  opacity="0.7"
+                />
+
+                {/* Main Left Stepped Swallowtail Ribbon Body */}
+                <path
+                  d="M 66 9 L 4 9 L 19 30 L 4 51 L 62 51 L 66 42 Z"
+                  fill={`url(#certRibLeftGrad-${uid})`}
+                />
+                {/* Satin 3D Cylindrical Sheen Overlay */}
+                <path
+                  d="M 66 9 L 4 9 L 19 30 L 4 51 L 62 51 L 66 42 Z"
+                  fill={`url(#certRibLeftSheen-${uid})`}
+                />
+
+                {/* Crisp Dark Outer Edge Definition */}
+                <path
+                  d="M 66 9 L 4 9 L 19 30 L 4 51 L 62 51 L 74 44"
+                  stroke="#032816"
+                  strokeWidth="0.9"
+                  strokeLinejoin="round"
+                />
+
+                {/* Top Specular Highlight Line */}
+                <line x1="6" y1="10.2" x2="64" y2="10.2" stroke="#6ee7b7" strokeWidth="0.7" opacity="0.32" />
+
+                {/* Metallic Gold Inner Ribbon Border */}
+                <path
+                  d="M 65 12.2 L 9.5 12.2 L 22 30 L 9.5 47.8 L 61.5 47.8"
+                  stroke={`url(#certRibLeftGold-${uid})`}
+                  strokeWidth="1.45"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  opacity="0.85"
+                  opacity="0.95"
                 />
               </svg>
 
-              {/* Center Pill: Lingkaran kapsul putih bersih dengan border hijau tajam */}
-              <div className="cert-ribbon-pill relative z-10 h-10 sm:h-11 md:h-12 px-8 sm:px-11 md:px-14 bg-white border-2 md:border-[2.5px] border-[#0a5c36] rounded-full shadow-sm flex items-center justify-center gap-3.5 sm:gap-5">
-                <span className="cert-ribbon-text text-sm sm:text-base md:text-lg lg:text-[19px] font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
+              {/* Foreground 3D Elevated Center Pill */}
+              <div className="cert-ribbon-pill relative z-10 h-[37px] sm:h-[40px] md:h-[44px] px-8 sm:px-11 md:px-14 bg-white border-2 md:border-[2.5px] border-[#0a5c36] rounded-full shadow-[0_4px_10px_rgba(6,64,36,0.18)] flex items-center justify-center gap-3.5 sm:gap-5">
+                {/* Inner Fine Gold Bevel Ring */}
+                <div
+                  className="cert-ribbon-pill-gold-ring pointer-events-none absolute inset-[3px] rounded-full border border-[#d4af37]/75"
+                  aria-hidden="true"
+                />
+                <span className="cert-ribbon-text relative z-10 text-sm sm:text-base md:text-lg lg:text-[19px] font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
                   Predikat : <span className="text-slate-900 font-black">{data.predikat}</span>
                 </span>
-                <span className="text-[#0a5c36] font-black text-base sm:text-lg md:text-xl select-none">|</span>
-                <span className="cert-ribbon-text text-sm sm:text-base md:text-lg lg:text-[19px] font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
+                <span className="relative z-10 text-[#0a5c36] font-black text-base sm:text-lg md:text-xl select-none">|</span>
+                <span className="cert-ribbon-text relative z-10 text-sm sm:text-base md:text-lg lg:text-[19px] font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
                   Jumlah hafalan : <span className="text-slate-900 font-black">{data.jumlahHafalan}</span>
                 </span>
               </div>
 
-              {/* Right Ribbon Wing: Ekor pita melipat simetris ke kanan */}
+              {/* Right 3D Folded Ribbon Wing (Exact Symmetric Mirror) */}
               <svg
-                className="cert-ribbon-wing cert-wing-right w-10 sm:w-12 md:w-14 h-10 sm:h-11 md:h-12 -ml-6 sm:-ml-7 md:-ml-8 z-0 select-none"
-                viewBox="0 0 48 38"
+                className="cert-ribbon-wing cert-wing-right w-[70px] sm:w-[76px] md:w-[84px] h-[45px] sm:h-[49px] md:h-[54px] -ml-[26px] sm:-ml-[29px] md:-ml-[32px] z-0 shrink-0 select-none"
+                viewBox="0 0 84 54"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                {/* Pita hijau utama dengan lekukan swallowtail tembus pandang */}
+                <defs>
+                  {/* Satin Emerald 3D Horizontal Depth Gradient (Mirrored) */}
+                  <linearGradient id={`certRibRightGrad-${uid}`} x1="100%" y1="0%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor="#0f7c4a" />
+                    <stop offset="48%" stopColor="#0a5c36" />
+                    <stop offset="82%" stopColor="#064024" />
+                    <stop offset="100%" stopColor="#032615" />
+                  </linearGradient>
+                  {/* Top-to-Bottom Satin Sheen */}
+                  <linearGradient id={`certRibRightSheen-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
+                    <stop offset="30%" stopColor="#ffffff" stopOpacity="0.03" />
+                    <stop offset="75%" stopColor="#000000" stopOpacity="0.06" />
+                    <stop offset="100%" stopColor="#000000" stopOpacity="0.22" />
+                  </linearGradient>
+                  {/* Metallic Gold Trim Gradient */}
+                  <linearGradient id={`certRibRightGold-${uid}`} x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#fde047" />
+                    <stop offset="45%" stopColor="#d4af37" />
+                    <stop offset="100%" stopColor="#926c15" />
+                  </linearGradient>
+                </defs>
+
+                {/* Soft Ground Shadow under stepped wing */}
                 <path
-                  d="M0 0H44L32 19L44 38H0V0Z"
-                  fill="#0a5c36"
+                  d="M 22 12 L 78 12 L 63 33 L 78 53.5 L 22 53.5 L 10 46 L 22 41 Z"
+                  fill="#032213"
+                  opacity="0.14"
                 />
-                {/* Bayangan lipatan pita (3D ribbon fold shadow) */}
+
+                {/* 3D Dark Underside Fold Triangle connecting stepped tail up behind capsule */}
                 <path
-                  d="M0 0L20 19L0 38V0Z"
-                  fill="#05361e"
-                  opacity="0.35"
+                  d="M 22 51 L 10 44 L 22 38 Z"
+                  fill="#022011"
                 />
-                {/* Garis aksen emas mewah khas Al-Irsyad */}
                 <path
-                  d="M0 2.5H41L31.5 19L41 35.5H0"
-                  stroke="#d4af37"
-                  strokeWidth="1.2"
+                  d="M 22 48 L 13 43.5"
+                  stroke="#926c15"
+                  strokeWidth="1"
+                  strokeLinecap="round"
+                  opacity="0.7"
+                />
+
+                {/* Main Right Stepped Swallowtail Ribbon Body */}
+                <path
+                  d="M 18 9 L 80 9 L 65 30 L 80 51 L 22 51 L 18 42 Z"
+                  fill={`url(#certRibRightGrad-${uid})`}
+                />
+                {/* Satin 3D Cylindrical Sheen Overlay */}
+                <path
+                  d="M 18 9 L 80 9 L 65 30 L 80 51 L 22 51 L 18 42 Z"
+                  fill={`url(#certRibRightSheen-${uid})`}
+                />
+
+                {/* Crisp Dark Outer Edge Definition */}
+                <path
+                  d="M 18 9 L 80 9 L 65 30 L 80 51 L 22 51 L 10 44"
+                  stroke="#032816"
+                  strokeWidth="0.9"
+                  strokeLinejoin="round"
+                />
+
+                {/* Top Specular Highlight Line */}
+                <line x1="20" y1="10.2" x2="78" y2="10.2" stroke="#6ee7b7" strokeWidth="0.7" opacity="0.32" />
+
+                {/* Metallic Gold Inner Ribbon Border */}
+                <path
+                  d="M 19 12.2 L 74.5 12.2 L 62 30 L 74.5 47.8 L 22.5 47.8"
+                  stroke={`url(#certRibRightGold-${uid})`}
+                  strokeWidth="1.45"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  opacity="0.85"
+                  opacity="0.95"
                 />
               </svg>
             </div>
@@ -896,20 +1009,21 @@ export default function CertificatePrinter({
           }
           .certificate-page .cert-ribbon-container {
             display: inline-flex !important;
-            align-items: center !important;
+            align-items: flex-start !important;
             justify-content: center !important;
             position: relative !important;
           }
           .certificate-page .cert-ribbon-wing {
-            height: 44px !important;
-            width: 54px !important;
+            height: 54px !important;
+            width: 84px !important;
             display: block !important;
+            flex-shrink: 0 !important;
           }
           .certificate-page .cert-wing-left {
-            margin-right: -30px !important;
+            margin-right: -32px !important;
           }
           .certificate-page .cert-wing-right {
-            margin-left: -30px !important;
+            margin-left: -32px !important;
           }
           .certificate-page .cert-ribbon-pill {
             height: 44px !important;
@@ -922,7 +1036,11 @@ export default function CertificatePrinter({
             justify-content: center !important;
             position: relative !important;
             z-index: 10 !important;
-            box-shadow: none !important;
+            box-shadow: 0 3px 6px rgba(6, 64, 36, 0.16) !important;
+          }
+          .certificate-page .cert-ribbon-pill-gold-ring {
+            border: 1px solid rgba(212, 175, 55, 0.78) !important;
+            border-radius: 9999px !important;
           }
           .certificate-page .cert-ribbon-text {
             font-size: 15pt !important;
