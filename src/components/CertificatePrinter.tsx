@@ -24,7 +24,6 @@ import {
   X
 } from "lucide-react";
 import smpAlIrsyadBanner from "../assets/images/smp_al_irsyad_banner.png";
-import headerRightLogo from "../assets/images/header_right_logo.png";
 
 export interface CertificateData {
   namaSiswa: string;
@@ -250,20 +249,12 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
             </p>
           </div>
 
-          {/* Top-Right: Official Program Identity (SMPQU SMP QUR'AN + ZIYADAH TAHFIDZ EXCELLENCE PROGRAM) */}
+          {/* Top-Right: Official Program Identity (ZIYADAH TAHFIDZ EXCELLENCE PROGRAM) */}
           <div className="flex items-center justify-end shrink-0">
             <img
-              src={headerRightLogo}
-              alt="SMPQU SMP Qur'an - Ziyadah Tahfidz Excellence Program"
-              className="cert-program-logo h-14 sm:h-16 md:h-20 lg:h-[86px] w-auto max-w-[270px] sm:max-w-[340px] md:max-w-[400px] lg:max-w-[440px] object-contain drop-shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-all"
-              onError={(e) => {
-                const target = e.currentTarget;
-                if (!target.src.includes("header_right_logo.png")) {
-                  target.src = "/header_right_logo.png";
-                } else if (!target.src.endsWith("/logo_kanan.png")) {
-                  target.src = "/logo_kanan.png";
-                }
-              }}
+              src="/assets/aistudio/logo_ziyadah_WARNA__1__6806a7dc.png"
+              alt="Ziyadah Tahfidz Excellence Program"
+              className="cert-program-logo h-14 sm:h-16 md:h-20 lg:h-[88px] w-auto max-w-[200px] sm:max-w-[240px] md:max-w-[280px] object-contain object-right drop-shadow-[0_1px_3px_rgba(0,0,0,0.08)] print:drop-shadow-none transition-all"
             />
           </div>
         </div>
@@ -743,8 +734,11 @@ export default function CertificatePrinter({
             margin-top: 0 !important;
           }
           .certificate-page .cert-program-logo {
-            height: 18mm !important;
-            max-width: 110mm !important;
+            height: 20mm !important;
+            width: auto !important;
+            max-width: 75mm !important;
+            object-fit: contain !important;
+            object-position: right center !important;
           }
           .certificate-page .cert-body-center {
             margin-top: auto !important;
