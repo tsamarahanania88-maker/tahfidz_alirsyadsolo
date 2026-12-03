@@ -249,12 +249,12 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
             </p>
           </div>
 
-          {/* Top-Right: Official Program Identity (ZIYADAH TAHFIDZ EXCELLENCE PROGRAM) */}
-          <div className="flex items-center justify-end shrink-0">
+          {/* Top-Right: Official Program Identity (SMPQU SMP QUR'AN + ZIYADAH TAHFIDZ EXCELLENCE PROGRAM) */}
+          <div className="flex items-start justify-end shrink-0 max-w-[46%] print:max-w-none">
             <img
-              src="/assets/aistudio/logo_ziyadah_WARNA__1__6806a7dc.png"
-              alt="Ziyadah Tahfidz Excellence Program"
-              className="cert-program-logo h-14 sm:h-16 md:h-20 lg:h-[88px] w-auto max-w-[200px] sm:max-w-[240px] md:max-w-[280px] object-contain object-right drop-shadow-[0_1px_3px_rgba(0,0,0,0.08)] print:drop-shadow-none transition-all"
+              src="/assets/aistudio/Untitled_Design__4__0051cd0d.png"
+              alt="SMPQU SMP Qur'an - Ziyadah Tahfidz Excellence Program"
+              className="cert-program-logo h-[62px] sm:h-[74px] md:h-[88px] lg:h-[104px] w-auto max-w-full object-contain object-right -mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.08)] print:drop-shadow-none transition-all"
             />
           </div>
         </div>
@@ -734,9 +734,10 @@ export default function CertificatePrinter({
             margin-top: 0 !important;
           }
           .certificate-page .cert-program-logo {
-            height: 20mm !important;
+            height: 23mm !important;
             width: auto !important;
-            max-width: 75mm !important;
+            max-width: 85mm !important;
+            margin-top: -0.5mm !important;
             object-fit: contain !important;
             object-position: right center !important;
           }
