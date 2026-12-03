@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useId } from "react";
 import { Student, Class, Musyrif, Capaian } from "../types";
 import {
   Printer,
@@ -118,6 +118,9 @@ const AlIrsyadWingedLogo = ({ className = "w-16 h-12", isWatermark = false }: { 
 
 // Single Certificate Document View
 const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
+  const rawUid = useId();
+  const uid = rawUid.replace(/[^a-zA-Z0-9_-]/g, "");
+
   return (
     <div
       className="certificate-page relative w-full bg-[#fbfaf5] text-slate-800 overflow-hidden shadow-2xl mx-auto select-none print:shadow-none print:m-0 print:border-none print:w-[297mm] print:h-[210mm] print:min-h-[210mm] print:max-h-[210mm]"
@@ -126,10 +129,119 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
         boxSizing: "border-box",
       }}
     >
+      {/* Security Microdot Watermark Layer (Exact 297:210 A4 mm space, 10 units = 1mm, zero circle distortion) */}
+      <svg
+        viewBox="0 0 2970 2100"
+        className="cert-microdot-watermark absolute inset-0 w-full h-full pointer-events-none z-0"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          {/* Clip strictly inside the inner gold border */}
+          <clipPath id={`certMicrodotClip-${uid}`}>
+            <rect x="108" y="117" width="2754" height="1866" />
+          </clipPath>
+
+          {/* Fine Dual-Tone Security Microdot Stipple Matrix (1.8mm pitch, 0.27mm / 0.23mm diameter) */}
+          <pattern id={`certMicrodotGrid-${uid}`} x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="4.5" cy="4.5" r="1.35" fill="#0a5c36" opacity="0.16" />
+            <circle cx="13.5" cy="13.5" r="1.35" fill="#0a5c36" opacity="0.16" />
+            <circle cx="13.5" cy="4.5" r="1.15" fill="#b48c2c" opacity="0.18" />
+            <circle cx="4.5" cy="13.5" r="1.15" fill="#b48c2c" opacity="0.18" />
+          </pattern>
+
+          {/* Diagonal Security Microdot Text & Dotted Line Pattern */}
+          <pattern
+            id={`certMicrodotDiag-${uid}`}
+            x="0"
+            y="0"
+            width="520"
+            height="170"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(-24)"
+          >
+            <line
+              x1="0"
+              y1="42"
+              x2="520"
+              y2="42"
+              stroke="#0a5c36"
+              strokeWidth="1.6"
+              strokeDasharray="1.5 7.5"
+              strokeLinecap="round"
+              opacity="0.15"
+            />
+            <text
+              x="260"
+              y="92"
+              textAnchor="middle"
+              fill="#0a5c36"
+              fontSize="15"
+              fontWeight="700"
+              letterSpacing="3.2"
+              opacity="0.065"
+              fontFamily="Plus Jakarta Sans, sans-serif"
+            >
+              PIAGAM TASMI&apos; TAHFIDZ • SMP AL-IRSYAD SURAKARTA
+            </text>
+            <line
+              x1="0"
+              y1="128"
+              x2="520"
+              y2="128"
+              stroke="#b48c2c"
+              strokeWidth="1.5"
+              strokeDasharray="1.2 8.8"
+              strokeLinecap="round"
+              opacity="0.16"
+            />
+          </pattern>
+        </defs>
+
+        <g clipPath={`url(#certMicrodotClip-${uid})`}>
+          {/* 1. Full-sheet Fine Microdot Matrix */}
+          <rect x="108" y="117" width="2754" height="1866" fill={`url(#certMicrodotGrid-${uid})`} />
+
+          {/* 2. Subtle Diagonal Microdot Security Watermark */}
+          <rect x="108" y="117" width="2754" height="1866" fill={`url(#certMicrodotDiag-${uid})`} />
+
+          {/* 3. Concentric Microdot Security Rosette framing the central watermark */}
+          <g transform="translate(1485, 1050)">
+            <circle
+              r="540"
+              fill="none"
+              stroke="#0a5c36"
+              strokeWidth="3"
+              strokeDasharray="0.1 16"
+              strokeLinecap="round"
+              opacity="0.18"
+            />
+            <circle
+              r="585"
+              fill="none"
+              stroke="#b48c2c"
+              strokeWidth="2.8"
+              strokeDasharray="0.1 14"
+              strokeLinecap="round"
+              opacity="0.22"
+            />
+            <circle
+              r="630"
+              fill="none"
+              stroke="#0a5c36"
+              strokeWidth="2.6"
+              strokeDasharray="0.1 18"
+              strokeLinecap="round"
+              opacity="0.15"
+            />
+          </g>
+        </g>
+      </svg>
+
       {/* Background SVG Framing & Sashes (Dot grid, Double Gold Border, Bottom-Left Corner & Gold Arc) */}
       <svg
         viewBox="0 0 1000 651.5"
-        className="absolute inset-0 w-full h-full pointer-events-none z-0"
+        className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
         preserveAspectRatio="none"
       >
         <defs>
@@ -211,7 +323,7 @@ const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
       </svg>
 
       {/* FADED CENTER WATERMARK FROM OFFICIAL AL-IRSYAD LOGO */}
-      <div className="cert-watermark absolute inset-0 flex items-center justify-center pointer-events-none z-[1] select-none">
+      <div className="cert-watermark absolute inset-0 flex items-center justify-center pointer-events-none z-[2] select-none">
         <img
           src="/al_irsyad_official_logo.png"
           alt="Watermark Al-Irsyad Al-Islamiyyah"
