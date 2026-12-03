@@ -271,7 +271,7 @@ export default function MusyrifPanel({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row print:block print:bg-white">
+    <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row print:block print:bg-white print:min-h-0 print:h-auto print:m-0 print:p-0">
       {/* Sidebar for Musyrif */}
       <aside className="no-print w-full md:w-64 bg-brand-800 text-white shrink-0 shadow-lg flex flex-col justify-between md:min-h-screen">
         <div className="p-6">
@@ -910,9 +910,11 @@ export default function MusyrifPanel({
           )}
 
           {/* Copyright Footer */}
-          <div className="pt-8 border-t border-slate-200/60 text-center text-[11.5px] text-slate-400 font-medium tracking-wide">
-            Copyright © 2026 HUMAS SMP AL IRSYAD SURAKARTA
-          </div>
+          {activeTab !== "sertifikat" && (
+            <div className="no-print print:hidden pt-8 border-t border-slate-200/60 text-center text-[11.5px] text-slate-400 font-medium tracking-wide">
+              Copyright © 2026 HUMAS SMP AL IRSYAD SURAKARTA
+            </div>
+          )}
         </div>
       </main>
     </div>
