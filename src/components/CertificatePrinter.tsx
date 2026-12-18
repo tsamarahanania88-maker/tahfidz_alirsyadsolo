@@ -85,8 +85,8 @@ const PAPER_SIZE_CONFIG: Record<
   A4: {
     code: "A4",
     label: "A4",
-    badgeLabel: "A4 Landscape (210 × 297 mm)",
-    dimensionLabel: "Lebar 210mm × Tinggi 297mm",
+    badgeLabel: "A4 Landscape (297 × 210 mm)",
+    dimensionLabel: "297mm × 210mm (Landscape)",
     pageCssSize: "A4 landscape",
     widthMm: 297,
     heightMm: 210,
@@ -96,23 +96,23 @@ const PAPER_SIZE_CONFIG: Record<
     paddingXmm: 12,
     bodyTopMm: 3,
     sigBoxMm: 20,
-    tipPaperText: "A4 (210 × 297 mm) • Landscape",
+    tipPaperText: "A4 (297 × 210 mm) • Landscape",
   },
   RA4: {
     code: "RA4",
     label: "RA4",
-    badgeLabel: "RA4 Landscape (205 × 295 mm)",
-    dimensionLabel: "Lebar 205mm × Tinggi 295mm",
-    pageCssSize: "295mm 205mm",
-    widthMm: 295,
+    badgeLabel: "RA4 Landscape (297 × 205 mm)",
+    dimensionLabel: "297mm × 205mm (Landscape)",
+    pageCssSize: "297mm 205mm",
+    widthMm: 297,
     heightMm: 205,
     printHeightMm: 204.5,
-    aspectRatio: "295 / 205",
+    aspectRatio: "297 / 205",
     paddingYmm: 8.5,
-    paddingXmm: 11.5,
+    paddingXmm: 12,
     bodyTopMm: 2,
     sigBoxMm: 18.5,
-    tipPaperText: "RA4 / Custom (Lebar 205mm × Tinggi 295mm) • Landscape",
+    tipPaperText: "RA4 / Custom (297mm × 205mm) • Landscape",
   },
 };
 
@@ -1215,7 +1215,7 @@ export default function CertificatePrinter({
                 id={`btn-header-paper-${size.toLowerCase()}`}
                 title={PAPER_SIZE_CONFIG[size].dimensionLabel}
               >
-                {size === "RA4" ? "RA4 (205×295)" : "A4 (210×297)"}
+                {size === "RA4" ? "RA4 (297×205)" : "A4 (297×210)"}
               </button>
             ))}
           </div>
@@ -1283,7 +1283,7 @@ export default function CertificatePrinter({
             </div>
           </div>
 
-          {/* Paper Size Selector: A4 vs RA4 (205mm x 295mm) */}
+          {/* Paper Size Selector: A4 vs RA4 (297mm x 205mm) */}
           <div>
             <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
               Ukuran Kertas Cetak
@@ -1312,7 +1312,7 @@ export default function CertificatePrinter({
                       {isActive && <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
                     </div>
                     <p className="text-[10px] text-slate-500 font-semibold mt-1 leading-tight">
-                      {size === "RA4" ? "L 205mm × T 295mm" : "L 210mm × T 297mm"}
+                      {size === "RA4" ? "297mm × 205mm" : "297mm × 210mm"}
                     </p>
                   </button>
                 );
