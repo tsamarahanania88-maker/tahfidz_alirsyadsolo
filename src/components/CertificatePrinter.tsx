@@ -183,9 +183,10 @@ const CertificateDocument: React.FC<{
 
   return (
     <div
-      className="certificate-page relative w-full bg-[#fbfaf5] text-slate-800 overflow-hidden shadow-2xl mx-auto select-none print:shadow-none print:m-0 print:border-none"
+      className="certificate-page relative bg-[#fbfaf5] text-slate-800 overflow-hidden select-none print:shadow-none print:m-0 print:border-none"
       style={{
-        aspectRatio: paperConfig.aspectRatio,
+        width: `${paperConfig.widthMm}mm`,
+        height: `${paperConfig.heightMm}mm`,
         boxSizing: "border-box",
       }}
     >
@@ -387,7 +388,7 @@ const CertificateDocument: React.FC<{
         <img
           src="/al_irsyad_official_logo.png"
           alt="Watermark Al-Irsyad Al-Islamiyyah"
-          className="cert-watermark-img w-[680px] max-w-[74%] max-h-[74%] object-contain opacity-[0.10] filter contrast-125"
+          className="cert-watermark-img object-contain opacity-[0.10] filter contrast-125"
           onError={(e) => {
             e.currentTarget.src = "/al_irsyad_official_logo.png";
           }}
@@ -395,7 +396,7 @@ const CertificateDocument: React.FC<{
       </div>
 
       {/* ================= MAIN CERTIFICATE CONTENT CONTAINER ================= */}
-      <div className="cert-content-container relative z-10 h-full w-full flex flex-col justify-between py-6 sm:py-7 md:py-8 px-6 sm:px-8 md:px-10 box-border">
+      <div className="cert-content-container relative z-10 h-full w-full flex flex-col justify-between box-border">
         {/* HEADER SECTION */}
         <div className="cert-header-row flex items-start justify-between gap-4">
           {/* Top-Left: Official Al-Irsyad School Identity Banner */}
@@ -403,7 +404,7 @@ const CertificateDocument: React.FC<{
             <img
               src={smpAlIrsyadBanner}
               alt="SMP Al-Irsyad Surakarta"
-              className="cert-school-banner h-12 sm:h-14 md:h-16 lg:h-[78px] w-auto max-w-[280px] sm:max-w-[340px] md:max-w-[420px] object-contain object-left drop-shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all"
+              className="cert-school-banner w-auto object-contain object-left"
               onError={(e) => {
                 const target = e.currentTarget;
                 if (!target.src.includes("smp_al_irsyad_banner.png")) {
@@ -414,28 +415,28 @@ const CertificateDocument: React.FC<{
               }}
             />
             {/* Divider line directly under the banner */}
-            <div className="cert-school-line w-full h-[1.5px] bg-[#005a32]/70 my-1 sm:my-1.5" />
+            <div className="cert-school-line w-full" />
             {/* School address directly under the line */}
-            <p className="cert-school-addr text-[8px] sm:text-[9.5px] md:text-[10.5px] font-bold text-slate-600 tracking-tight leading-tight uppercase pl-0.5">
+            <p className="cert-school-addr font-bold text-slate-600 tracking-tight uppercase pl-0.5">
               JL. KAPTEN MULYADI NO. 117 TELP. (0271) 647730 SURAKARTA 57113
             </p>
           </div>
 
           {/* Top-Right: Official Program Identity (SMPQU SMP QUR'AN + ZIYADAH TAHFIDZ EXCELLENCE PROGRAM) */}
-          <div className="flex items-start justify-end shrink-0 max-w-[46%] print:max-w-none">
+          <div className="flex items-start justify-end shrink-0 max-w-none">
             <img
               src="/assets/aistudio/Untitled_Design__4__0051cd0d.png"
               alt="SMPQU SMP Qur'an - Ziyadah Tahfidz Excellence Program"
-              className="cert-program-logo h-[62px] sm:h-[74px] md:h-[88px] lg:h-[104px] w-auto max-w-full object-contain object-right -mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.08)] print:drop-shadow-none transition-all"
+              className="cert-program-logo w-auto object-contain object-right"
             />
           </div>
         </div>
 
         {/* CENTER BODY SECTION: TITLE & RECIPIENT (Enlarged & precision-centered) */}
-        <div className="cert-body-center flex flex-col items-center text-center my-auto px-4 sm:px-8 space-y-1.5 sm:space-y-2 md:space-y-2.5 pt-2 sm:pt-3 md:pt-4 pb-1 sm:pb-2">
+        <div className="cert-body-center flex flex-col items-center text-center my-auto space-y-2">
           {/* Main Title: "Piagam Penghargaan" in Gothic/Fraktur style */}
           <h1
-            className="cert-title text-4xl sm:text-5xl md:text-6xl lg:text-[74px] font-normal text-[#0a5c36] tracking-wide leading-[1.06] select-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)]"
+            className="cert-title font-normal text-[#0a5c36] tracking-wide select-none"
             style={{
               fontFamily: "'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif",
             }}
@@ -444,24 +445,24 @@ const CertificateDocument: React.FC<{
           </h1>
 
           {/* Subtitle */}
-          <p className="cert-subtitle text-sm sm:text-base md:text-lg lg:text-[20px] text-slate-800 font-semibold tracking-wide">
+          <p className="cert-subtitle text-slate-800 font-semibold tracking-wide">
             Barakallah atas hafalannya ananda :
           </p>
 
           {/* Student Name */}
           <div className="pt-0.5 pb-0.5 w-full max-w-3xl">
-            <h2 className="cert-student-name text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-black text-slate-900 tracking-tight uppercase leading-[1.12] font-sans">
+            <h2 className="cert-student-name font-black text-slate-900 tracking-tight uppercase font-sans">
               {data.namaSiswa || "Nama Santri"}
             </h2>
             {/* Elegant Name Underline with Center Diamond */}
-            <div className="cert-student-underline relative flex items-center justify-center w-72 sm:w-96 md:w-[440px] mx-auto mt-1.5 sm:mt-2">
+            <div className="cert-student-underline relative flex items-center justify-center mx-auto">
               <div className="w-full h-[2.5px] bg-slate-900" />
               <div className="absolute w-3 h-3 bg-[#0a5c36] rotate-45 border-2 border-white" />
             </div>
           </div>
 
           {/* Student Class & Tasmi Details */}
-          <div className="cert-details space-y-0.5 sm:space-y-1 text-slate-800 text-sm sm:text-base md:text-lg lg:text-[19.5px] font-medium leading-relaxed pt-0.5">
+          <div className="cert-details space-y-1 text-slate-800 font-medium pt-0.5">
             <p>
               <span className="font-bold">Kelas :</span> {data.kelas}
             </p>
@@ -474,11 +475,11 @@ const CertificateDocument: React.FC<{
           </div>
 
           {/* PREDIKAT & JUMLAH HAFALAN 3D FOLDED RIBBON PILL */}
-          <div className="cert-ribbon-wrapper pt-2 sm:pt-3 flex items-center justify-center">
+          <div className="cert-ribbon-wrapper flex items-center justify-center">
             <div className="cert-ribbon-container inline-flex items-start relative">
               {/* Left 3D Folded Ribbon Wing */}
               <svg
-                className="cert-ribbon-wing cert-wing-left w-[70px] sm:w-[76px] md:w-[84px] h-[45px] sm:h-[49px] md:h-[54px] -mr-[26px] sm:-mr-[29px] md:-mr-[32px] z-0 shrink-0 select-none"
+                className="cert-ribbon-wing cert-wing-left z-0 shrink-0 select-none"
                 viewBox="0 0 84 54"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -560,24 +561,24 @@ const CertificateDocument: React.FC<{
               </svg>
 
               {/* Foreground 3D Elevated Center Pill */}
-              <div className="cert-ribbon-pill relative z-10 h-[37px] sm:h-[40px] md:h-[44px] px-8 sm:px-11 md:px-14 bg-white border-2 md:border-[2.5px] border-[#0a5c36] rounded-full shadow-[0_4px_10px_rgba(6,64,36,0.18)] flex items-center justify-center gap-3.5 sm:gap-5">
+              <div className="cert-ribbon-pill relative z-10 bg-white rounded-full flex items-center justify-center">
                 {/* Inner Fine Gold Bevel Ring */}
                 <div
-                  className="cert-ribbon-pill-gold-ring pointer-events-none absolute inset-[3px] rounded-full border border-[#d4af37]/75"
+                  className="cert-ribbon-pill-gold-ring pointer-events-none absolute inset-[3px] rounded-full"
                   aria-hidden="true"
                 />
-                <span className="cert-ribbon-text relative z-10 text-sm sm:text-base md:text-lg lg:text-[19px] font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
+                <span className="cert-ribbon-text relative z-10 font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
                   Predikat : <span className="text-slate-900 font-black">{data.predikat}</span>
                 </span>
-                <span className="relative z-10 text-[#0a5c36] font-black text-base sm:text-lg md:text-xl select-none">|</span>
-                <span className="cert-ribbon-text relative z-10 text-sm sm:text-base md:text-lg lg:text-[19px] font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
+                <span className="cert-ribbon-sep relative z-10 text-[#0a5c36] font-black select-none">|</span>
+                <span className="cert-ribbon-text relative z-10 font-extrabold text-[#0a5c36] tracking-wide whitespace-nowrap">
                   Jumlah hafalan : <span className="text-slate-900 font-black">{data.jumlahHafalan}</span>
                 </span>
               </div>
 
               {/* Right 3D Folded Ribbon Wing (Exact Symmetric Mirror) */}
               <svg
-                className="cert-ribbon-wing cert-wing-right w-[70px] sm:w-[76px] md:w-[84px] h-[45px] sm:h-[49px] md:h-[54px] -ml-[26px] sm:-ml-[29px] md:-ml-[32px] z-0 shrink-0 select-none"
+                className="cert-ribbon-wing cert-wing-right z-0 shrink-0 select-none"
                 viewBox="0 0 84 54"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -663,28 +664,28 @@ const CertificateDocument: React.FC<{
 
         {/* FOOTER: 3 SIGNATURE COLUMNS (LEFT: MUSYRIF, CENTER: DATE & WAKA, RIGHT: PENANGGUNGJAWAB TAHFIDZ) */}
         <div className="cert-footer mt-auto pt-0 mb-0">
-          <div className="cert-footer-grid grid grid-cols-3 gap-3 sm:gap-6 items-end text-center">
+          <div className="cert-footer-grid grid grid-cols-3 items-end text-center">
             {/* 1. BAGIAN KIRI: MUSYRIF */}
             <div className="flex flex-col items-center">
               {/* Spacer matching the date row in the center */}
-              <div className="cert-sig-spacer h-5 sm:h-6 md:h-7" />
+              <div className="cert-sig-spacer" />
 
-              <p className="cert-sig-role text-xs sm:text-sm md:text-base font-bold text-slate-800 leading-tight">
+              <p className="cert-sig-role font-bold text-slate-800">
                 {data.musyrif.jabatan}
               </p>
 
-              {/* Ruang Tanda Tangan Lapang & Lebih Tinggi */}
-              <div className="cert-sig-box h-16 sm:h-20 md:h-24 flex items-center justify-center relative w-full" />
+              {/* Ruang Tanda Tangan Lapang */}
+              <div className="cert-sig-box flex items-center justify-center relative w-full" />
 
-              <p className="cert-sig-name text-xs sm:text-sm md:text-base font-extrabold text-slate-900 leading-tight border-b-2 border-slate-900/80 pb-0.5 px-3 min-w-[150px] sm:min-w-[190px] md:min-w-[210px]">
+              <p className="cert-sig-name font-extrabold text-slate-900 leading-tight">
                 {data.musyrif.nama}
               </p>
               {data.musyrif.nik ? (
-                <p className="cert-sig-nik text-xs sm:text-sm md:text-[15px] font-semibold text-slate-700 mt-1">
+                <p className="cert-sig-nik font-semibold text-slate-700">
                   {data.musyrif.nik}
                 </p>
               ) : (
-                <p className="cert-sig-nik text-xs sm:text-sm md:text-[15px] font-semibold text-slate-500 mt-1">
+                <p className="cert-sig-nik font-semibold text-slate-500">
                   Pembina Tahfidz
                 </p>
               )}
@@ -693,22 +694,22 @@ const CertificateDocument: React.FC<{
             {/* 2. BAGIAN TENGAH: OTOMATIS TANGGAL CETAK KEMUDIAN WAKA BIDANG KEAGAMAAN */}
             <div className="flex flex-col items-center relative">
               {/* Otomatis Tanggal Cetak */}
-              <div className="cert-date-text text-center text-xs sm:text-sm md:text-base font-bold text-slate-800 mb-1 leading-tight">
+              <div className="cert-date-text text-center font-bold text-slate-800 leading-tight">
                 {data.tanggalSurat}
               </div>
 
               {/* Jabatan Waka Bidang Keagamaan */}
-              <p className="cert-sig-role text-xs sm:text-sm md:text-base font-bold text-slate-800 leading-tight">
+              <p className="cert-sig-role font-bold text-slate-800">
                 {data.wakaKeagamaan.jabatan}
               </p>
 
               {/* Ruang Tanda Tangan Lapang & Cap Stempel Resmi */}
-              <div className="cert-sig-box h-16 sm:h-20 md:h-24 flex items-center justify-center relative w-full" />
+              <div className="cert-sig-box flex items-center justify-center relative w-full" />
 
-              <p className="cert-sig-name text-xs sm:text-sm md:text-base font-extrabold text-slate-900 leading-tight border-b-2 border-slate-900/80 pb-0.5 px-3 min-w-[150px] sm:min-w-[190px] md:min-w-[210px]">
+              <p className="cert-sig-name font-extrabold text-slate-900 leading-tight">
                 {data.wakaKeagamaan.nama}
               </p>
-              <p className="cert-sig-nik text-xs sm:text-sm md:text-[15px] font-semibold text-slate-700 mt-1">
+              <p className="cert-sig-nik font-semibold text-slate-700">
                 {data.wakaKeagamaan.nik}
               </p>
             </div>
@@ -716,19 +717,19 @@ const CertificateDocument: React.FC<{
             {/* 3. KOLOM KANAN: PENANGGUNGJAWAB TAHFIDZ */}
             <div className="flex flex-col items-center">
               {/* Spacer matching the date row in the center */}
-              <div className="cert-sig-spacer h-5 sm:h-6 md:h-7" />
+              <div className="cert-sig-spacer" />
 
-              <p className="cert-sig-role text-xs sm:text-sm md:text-base font-bold text-slate-800 leading-tight">
+              <p className="cert-sig-role font-bold text-slate-800">
                 {data.penanggungjawabTahfidz.jabatan}
               </p>
 
               {/* Ruang Tanda Tangan Lapang */}
-              <div className="cert-sig-box h-16 sm:h-20 md:h-24 flex items-center justify-center relative w-full" />
+              <div className="cert-sig-box flex items-center justify-center relative w-full" />
 
-              <p className="cert-sig-name text-xs sm:text-sm md:text-base font-extrabold text-slate-900 leading-tight border-b-2 border-slate-900/80 pb-0.5 px-3 min-w-[150px] sm:min-w-[190px] md:min-w-[210px]">
+              <p className="cert-sig-name font-extrabold text-slate-900 leading-tight">
                 {data.penanggungjawabTahfidz.nama}
               </p>
-              <p className="cert-sig-nik text-xs sm:text-sm md:text-[15px] font-semibold text-slate-700 mt-1">
+              <p className="cert-sig-nik font-semibold text-slate-700">
                 {data.penanggungjawabTahfidz.nik}
               </p>
             </div>
@@ -762,6 +763,38 @@ export default function CertificatePrinter({
     }
   });
   const activePaper = PAPER_SIZE_CONFIG[paperSize];
+
+  // True WYSIWYG Preview Scaling (renders exact physical mm sheet, scaled proportionally to fit screen)
+  const MM_TO_PX = 96 / 25.4;
+  const sheetWidthPx = activePaper.widthMm * MM_TO_PX;
+  const sheetHeightPx = activePaper.heightMm * MM_TO_PX;
+  const previewHostRef = useRef<HTMLDivElement>(null);
+  const [previewScale, setPreviewScale] = useState<number>(1);
+
+  React.useEffect(() => {
+    const updateScale = () => {
+      const el = previewHostRef.current;
+      if (!el) return;
+      const availableWidth = el.clientWidth;
+      if (availableWidth > 0) {
+        setPreviewScale(Math.min(1, availableWidth / sheetWidthPx));
+      }
+    };
+
+    updateScale();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined" && previewHostRef.current) {
+      observer = new ResizeObserver(updateScale);
+      observer.observe(previewHostRef.current);
+    }
+    window.addEventListener("resize", updateScale);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateScale);
+    };
+  }, [sheetWidthPx, activePaper.code]);
 
   const handleChangePaperSize = (size: CertificatePaperSize) => {
     setPaperSize(size);
@@ -918,12 +951,197 @@ export default function CertificatePrinter({
 
   return (
     <div className="min-h-screen bg-slate-900/50 flex flex-col print:bg-white print:min-h-0 print:block">
-      {/* Dynamic Landscape Print CSS injected when printing */}
+      {/* Unified WYSIWYG Certificate CSS (100% identical on Screen Review & Print Output) */}
       <style>{`
         @page {
           size: ${activePaper.pageCssSize};
           margin: 0;
         }
+
+        /* Single source of truth for exact physical ${activePaper.label} (${activePaper.widthMm}mm x ${activePaper.heightMm}mm) sheet layout */
+        .certificate-page {
+          width: ${activePaper.widthMm}mm !important;
+          height: ${activePaper.heightMm}mm !important;
+          box-sizing: border-box !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+          background-color: #fbfaf5 !important;
+          position: relative !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        .certificate-page .cert-content-container {
+          height: 100% !important;
+          max-height: 100% !important;
+          padding-top: ${activePaper.paddingYmm}mm !important;
+          padding-left: ${activePaper.paddingXmm}mm !important;
+          padding-right: ${activePaper.paddingXmm}mm !important;
+          padding-bottom: ${activePaper.paddingYmm}mm !important;
+          box-sizing: border-box !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: space-between !important;
+        }
+        .certificate-page .cert-header-row {
+          margin-top: 0 !important;
+        }
+        .certificate-page .cert-watermark-img {
+          width: 190mm !important;
+          max-width: 74% !important;
+          max-height: 74% !important;
+          opacity: 0.10 !important;
+        }
+        .certificate-page .cert-school-banner {
+          height: 16mm !important;
+          max-width: 92mm !important;
+          object-fit: contain !important;
+          object-position: left center !important;
+        }
+        .certificate-page .cert-school-line {
+          width: 100% !important;
+          height: 1.5px !important;
+          background-color: rgba(0, 90, 50, 0.7) !important;
+          margin: 1mm 0 !important;
+        }
+        .certificate-page .cert-school-addr {
+          font-size: 6.8pt !important;
+          line-height: 1.1 !important;
+          color: #475569 !important;
+          margin-top: 0 !important;
+        }
+        .certificate-page .cert-program-logo {
+          height: 22mm !important;
+          width: auto !important;
+          max-width: 82mm !important;
+          margin-top: 0 !important;
+          object-fit: contain !important;
+          object-position: right center !important;
+        }
+        .certificate-page .cert-body-center {
+          margin-top: auto !important;
+          margin-bottom: auto !important;
+          padding-top: ${activePaper.bodyTopMm}mm !important;
+          padding-bottom: 1mm !important;
+          padding-left: 10mm !important;
+          padding-right: 10mm !important;
+        }
+        .certificate-page .cert-title {
+          font-size: 56pt !important;
+          line-height: 1.05 !important;
+          font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif !important;
+          color: #0a5c36 !important;
+        }
+        .certificate-page .cert-subtitle {
+          font-size: 15.5pt !important;
+          margin-top: 4px !important;
+        }
+        .certificate-page .cert-student-name {
+          font-size: 35pt !important;
+          line-height: 1.12 !important;
+          font-weight: 900 !important;
+          text-transform: uppercase !important;
+        }
+        .certificate-page .cert-student-underline {
+          width: 430px !important;
+          margin-top: 6px !important;
+        }
+        .certificate-page .cert-details {
+          font-size: 15pt !important;
+          line-height: 1.42 !important;
+          margin-top: 6px !important;
+        }
+        .certificate-page .cert-ribbon-wrapper {
+          padding-top: 10px !important;
+          display: flex !important;
+          justify-content: center !important;
+          align-items: center !important;
+        }
+        .certificate-page .cert-ribbon-container {
+          display: inline-flex !important;
+          align-items: flex-start !important;
+          justify-content: center !important;
+          position: relative !important;
+        }
+        .certificate-page .cert-ribbon-wing {
+          height: 54px !important;
+          width: 84px !important;
+          display: block !important;
+          flex-shrink: 0 !important;
+        }
+        .certificate-page .cert-wing-left {
+          margin-right: -32px !important;
+        }
+        .certificate-page .cert-wing-right {
+          margin-left: -32px !important;
+        }
+        .certificate-page .cert-ribbon-pill {
+          height: 44px !important;
+          padding: 0 40px !important;
+          gap: 18px !important;
+          background-color: #ffffff !important;
+          border: 2.5px solid #0a5c36 !important;
+          border-radius: 9999px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          position: relative !important;
+          z-index: 10 !important;
+          box-shadow: 0 3px 6px rgba(6, 64, 36, 0.16) !important;
+        }
+        .certificate-page .cert-ribbon-pill-gold-ring {
+          border: 1px solid rgba(212, 175, 55, 0.78) !important;
+          border-radius: 9999px !important;
+        }
+        .certificate-page .cert-ribbon-text {
+          font-size: 15pt !important;
+          font-weight: 800 !important;
+        }
+        .certificate-page .cert-ribbon-sep {
+          font-size: 16pt !important;
+          font-weight: 900 !important;
+        }
+        .certificate-page .cert-footer {
+          margin-top: auto !important;
+          padding-top: 0 !important;
+          margin-bottom: 0 !important;
+        }
+        .certificate-page .cert-footer-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+          gap: 10mm !important;
+          align-items: flex-end !important;
+        }
+        .certificate-page .cert-sig-spacer {
+          height: 18px !important;
+        }
+        .certificate-page .cert-sig-role {
+          font-size: 11.5pt !important;
+          font-weight: 700 !important;
+          line-height: 1.15 !important;
+        }
+        .certificate-page .cert-sig-box {
+          height: ${activePaper.sigBoxMm}mm !important;
+        }
+        .certificate-page .cert-sig-name {
+          font-size: 12pt !important;
+          font-weight: 800 !important;
+          min-width: 175px !important;
+          border-bottom: 2px solid rgba(15, 23, 42, 0.8) !important;
+          padding-bottom: 2px !important;
+          padding-left: 10px !important;
+          padding-right: 10px !important;
+        }
+        .certificate-page .cert-sig-nik {
+          font-size: 11.5pt !important;
+          font-weight: 600 !important;
+          margin-top: 2px !important;
+        }
+        .certificate-page .cert-date-text {
+          font-size: 11.5pt !important;
+          font-weight: 700 !important;
+          margin-bottom: 3px !important;
+        }
+
         @media print {
           *, *:before, *:after {
             box-sizing: border-box !important;
@@ -988,181 +1206,10 @@ export default function CertificatePrinter({
             max-width: 100% !important;
             max-height: 100% !important;
             aspect-ratio: ${activePaper.aspectRatio} !important;
-            box-sizing: border-box !important;
             margin: auto !important;
-            padding: 0 !important;
-            overflow: hidden !important;
             box-shadow: none !important;
             border: none !important;
             border-radius: 0 !important;
-            background-color: #fbfaf5 !important;
-            position: relative !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-
-          /* Symmetric top/bottom & left/right alignment on ${activePaper.label} landscape */
-          .certificate-page .cert-content-container {
-            height: 100% !important;
-            max-height: 100% !important;
-            padding-top: ${activePaper.paddingYmm}mm !important;
-            padding-left: ${activePaper.paddingXmm}mm !important;
-            padding-right: ${activePaper.paddingXmm}mm !important;
-            padding-bottom: ${activePaper.paddingYmm}mm !important;
-            box-sizing: border-box !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
-          }
-          .certificate-page .cert-header-row {
-            margin-top: 0 !important;
-          }
-          .certificate-page .cert-watermark-img {
-            width: 190mm !important;
-            max-width: 74% !important;
-            max-height: 74% !important;
-            opacity: 0.10 !important;
-          }
-          .certificate-page .cert-school-banner {
-            height: 16mm !important;
-            max-width: 92mm !important;
-            object-fit: contain !important;
-            object-position: left center !important;
-          }
-          .certificate-page .cert-school-line {
-            width: 100% !important;
-            height: 1.5px !important;
-            background-color: rgba(0, 90, 50, 0.7) !important;
-            margin: 1mm 0 !important;
-          }
-          .certificate-page .cert-school-addr {
-            font-size: 6.8pt !important;
-            line-height: 1.1 !important;
-            color: #475569 !important;
-            margin-top: 0 !important;
-          }
-          .certificate-page .cert-program-logo {
-            height: 22mm !important;
-            width: auto !important;
-            max-width: 82mm !important;
-            margin-top: 0 !important;
-            object-fit: contain !important;
-            object-position: right center !important;
-          }
-          .certificate-page .cert-body-center {
-            margin-top: auto !important;
-            margin-bottom: auto !important;
-            padding-top: ${activePaper.bodyTopMm}mm !important;
-            padding-bottom: 1mm !important;
-          }
-          .certificate-page .cert-title {
-            font-size: 56pt !important;
-            line-height: 1.05 !important;
-            font-family: 'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif !important;
-            color: #0a5c36 !important;
-          }
-          .certificate-page .cert-subtitle {
-            font-size: 15.5pt !important;
-            margin-top: 4px !important;
-          }
-          .certificate-page .cert-student-name {
-            font-size: 35pt !important;
-            line-height: 1.12 !important;
-            font-weight: 900 !important;
-            text-transform: uppercase !important;
-          }
-          .certificate-page .cert-student-underline {
-            width: 430px !important;
-            margin-top: 6px !important;
-          }
-          .certificate-page .cert-details {
-            font-size: 15pt !important;
-            line-height: 1.42 !important;
-            margin-top: 6px !important;
-          }
-          .certificate-page .cert-ribbon-wrapper {
-            padding-top: 10px !important;
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-          }
-          .certificate-page .cert-ribbon-container {
-            display: inline-flex !important;
-            align-items: flex-start !important;
-            justify-content: center !important;
-            position: relative !important;
-          }
-          .certificate-page .cert-ribbon-wing {
-            height: 54px !important;
-            width: 84px !important;
-            display: block !important;
-            flex-shrink: 0 !important;
-          }
-          .certificate-page .cert-wing-left {
-            margin-right: -32px !important;
-          }
-          .certificate-page .cert-wing-right {
-            margin-left: -32px !important;
-          }
-          .certificate-page .cert-ribbon-pill {
-            height: 44px !important;
-            padding: 0 40px !important;
-            background-color: #ffffff !important;
-            border: 2.5px solid #0a5c36 !important;
-            border-radius: 9999px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            position: relative !important;
-            z-index: 10 !important;
-            box-shadow: 0 3px 6px rgba(6, 64, 36, 0.16) !important;
-          }
-          .certificate-page .cert-ribbon-pill-gold-ring {
-            border: 1px solid rgba(212, 175, 55, 0.78) !important;
-            border-radius: 9999px !important;
-          }
-          .certificate-page .cert-ribbon-text {
-            font-size: 15pt !important;
-            font-weight: 800 !important;
-          }
-          .certificate-page .cert-footer {
-            margin-top: auto !important;
-            padding-top: 0 !important;
-            margin-bottom: 0 !important;
-          }
-          .certificate-page .cert-footer-grid {
-            display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            gap: 10mm !important;
-            align-items: flex-end !important;
-          }
-          .certificate-page .cert-sig-spacer {
-            height: 18px !important;
-          }
-          .certificate-page .cert-sig-role {
-            font-size: 11.5pt !important;
-            font-weight: 700 !important;
-            line-height: 1.15 !important;
-          }
-          .certificate-page .cert-sig-box {
-            height: ${activePaper.sigBoxMm}mm !important;
-          }
-          .certificate-page .cert-sig-name {
-            font-size: 12pt !important;
-            font-weight: 800 !important;
-            min-width: 175px !important;
-            border-bottom: 2px solid rgba(15, 23, 42, 0.8) !important;
-            padding-bottom: 2px !important;
-          }
-          .certificate-page .cert-sig-nik {
-            font-size: 11.5pt !important;
-            font-weight: 600 !important;
-            margin-top: 2px !important;
-          }
-          .certificate-page .cert-date-text {
-            font-size: 11.5pt !important;
-            font-weight: 700 !important;
-            margin-bottom: 3px !important;
           }
         }
       `}</style>
@@ -1597,12 +1644,15 @@ export default function CertificatePrinter({
         {/* MAIN PREVIEW CANVAS AREA */}
         <main className="no-print flex-1 bg-slate-800/90 overflow-y-auto p-4 sm:p-6 md:p-8 flex flex-col items-center justify-start min-h-[calc(100vh-60px)]">
           {/* Certificate Preview Card */}
-          <div className="w-full max-w-5xl space-y-4">
+          <div className="w-full max-w-[1140px] space-y-4">
             {/* Action Header on Top of Canvas */}
             <div className="no-print flex items-center justify-between text-white text-xs px-1 flex-wrap gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-bold text-emerald-400 flex items-center gap-1.5">
                   <Eye className="w-3.5 h-3.5" /> Pratinjau Piagam ({activePaper.badgeLabel})
+                </span>
+                <span className="text-[10px] bg-slate-700/80 text-slate-200 border border-slate-600 px-2 py-0.5 rounded-full font-semibold">
+                  Skala {Math.round(previewScale * 100)}% &bull; Identik Hasil Cetak
                 </span>
                 {printMode === "batch" && (
                   <span className="text-slate-400">
@@ -1623,12 +1673,29 @@ export default function CertificatePrinter({
               </div>
             </div>
 
-            {/* LIVE SCREEN PREVIEW */}
-            <div className="no-print rounded-xl overflow-hidden shadow-2xl border border-slate-700 bg-white">
+            {/* LIVE SCREEN PREVIEW (EXACT 1:1 PHYSICAL SHEET SCALED PROPORTIONALLY) */}
+            <div ref={previewHostRef} className="no-print w-full flex justify-center">
               {activeStudent ? (
-                <CertificateDocument data={buildCertData(activeStudent)} paperSize={paperSize} />
+                <div
+                  className="rounded-xl overflow-hidden shadow-2xl border border-slate-700 bg-white relative shrink-0"
+                  style={{
+                    width: `${sheetWidthPx * previewScale}px`,
+                    height: `${sheetHeightPx * previewScale}px`,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: `${activePaper.widthMm}mm`,
+                      height: `${activePaper.heightMm}mm`,
+                      transform: `scale(${previewScale})`,
+                      transformOrigin: "top left",
+                    }}
+                  >
+                    <CertificateDocument data={buildCertData(activeStudent)} paperSize={paperSize} />
+                  </div>
+                </div>
               ) : (
-                <div className="p-12 text-center text-slate-400">
+                <div className="w-full rounded-xl overflow-hidden shadow-2xl border border-slate-700 bg-white p-12 text-center text-slate-400">
                   <Award className="w-12 h-12 mx-auto mb-3 opacity-40 text-emerald-500" />
                   <p className="font-bold text-sm">Tidak ada santri yang dipilih.</p>
                 </div>
