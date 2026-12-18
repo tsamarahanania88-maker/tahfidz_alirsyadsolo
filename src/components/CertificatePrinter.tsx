@@ -21,7 +21,8 @@ import {
   CheckSquare,
   Square,
   RefreshCw,
-  X
+  X,
+  FileText
 } from "lucide-react";
 import smpAlIrsyadBanner from "../assets/images/smp_al_irsyad_banner.png";
 
@@ -59,6 +60,61 @@ interface CertificatePrinterProps {
   initialStudentId?: string;
   onClose?: () => void;
 }
+
+type CertificatePaperSize = "A4" | "RA4";
+
+const PAPER_SIZE_CONFIG: Record<
+  CertificatePaperSize,
+  {
+    code: CertificatePaperSize;
+    label: string;
+    badgeLabel: string;
+    dimensionLabel: string;
+    pageCssSize: string;
+    widthMm: number;
+    heightMm: number;
+    printHeightMm: number;
+    aspectRatio: string;
+    paddingYmm: number;
+    paddingXmm: number;
+    bodyTopMm: number;
+    sigBoxMm: number;
+    tipPaperText: string;
+  }
+> = {
+  A4: {
+    code: "A4",
+    label: "A4",
+    badgeLabel: "A4 Landscape (210 × 297 mm)",
+    dimensionLabel: "Lebar 210mm × Tinggi 297mm",
+    pageCssSize: "A4 landscape",
+    widthMm: 297,
+    heightMm: 210,
+    printHeightMm: 209.5,
+    aspectRatio: "297 / 210",
+    paddingYmm: 9.5,
+    paddingXmm: 12,
+    bodyTopMm: 3,
+    sigBoxMm: 20,
+    tipPaperText: "A4 (210 × 297 mm) • Landscape",
+  },
+  RA4: {
+    code: "RA4",
+    label: "RA4",
+    badgeLabel: "RA4 Landscape (205 × 295 mm)",
+    dimensionLabel: "Lebar 205mm × Tinggi 295mm",
+    pageCssSize: "295mm 205mm",
+    widthMm: 295,
+    heightMm: 205,
+    printHeightMm: 204.5,
+    aspectRatio: "295 / 205",
+    paddingYmm: 8.5,
+    paddingXmm: 11.5,
+    bodyTopMm: 2,
+    sigBoxMm: 18.5,
+    tipPaperText: "RA4 / Custom (Lebar 205mm × Tinggi 295mm) • Landscape",
+  },
+};
 
 // Vector Al-Irsyad Winged Emblem for Certificate Header & Watermark
 const AlIrsyadWingedLogo = ({ className = "w-16 h-12", isWatermark = false }: { className?: string; isWatermark?: boolean }) => {
@@ -117,15 +173,19 @@ const AlIrsyadWingedLogo = ({ className = "w-16 h-12", isWatermark = false }: { 
 };
 
 // Single Certificate Document View
-const CertificateDocument: React.FC<{ data: CertificateData }> = ({ data }) => {
+const CertificateDocument: React.FC<{
+  data: CertificateData;
+  paperSize: CertificatePaperSize;
+}> = ({ data, paperSize }) => {
   const rawUid = useId();
   const uid = rawUid.replace(/[^a-zA-Z0-9_-]/g, "");
+  const paperConfig = PAPER_SIZE_CONFIG[paperSize];
 
   return (
     <div
-      className="certificate-page relative w-full bg-[#fbfaf5] text-slate-800 overflow-hidden shadow-2xl mx-auto select-none print:shadow-none print:m-0 print:border-none print:w-[297mm] print:h-[210mm] print:min-h-[210mm] print:max-h-[210mm]"
+      className="certificate-page relative w-full bg-[#fbfaf5] text-slate-800 overflow-hidden shadow-2xl mx-auto select-none print:shadow-none print:m-0 print:border-none"
       style={{
-        aspectRatio: "297 / 210",
+        aspectRatio: paperConfig.aspectRatio,
         boxSizing: "border-box",
       }}
     >
@@ -693,6 +753,25 @@ export default function CertificatePrinter({
 
   // Selection mode: 'single' student or 'batch' all/multiple students
   const [printMode, setPrintMode] = useState<"single" | "batch">("single");
+  const [paperSize, setPaperSize] = useState<CertificatePaperSize>(() => {
+    try {
+      const saved = localStorage.getItem("tahfidz_cert_paper_size");
+      return saved === "RA4" ? "RA4" : "A4";
+    } catch {
+      return "A4";
+    }
+  });
+  const activePaper = PAPER_SIZE_CONFIG[paperSize];
+
+  const handleChangePaperSize = (size: CertificatePaperSize) => {
+    setPaperSize(size);
+    try {
+      localStorage.setItem("tahfidz_cert_paper_size", size);
+    } catch {
+      // Ignore storage quota/privacy errors
+    }
+  };
+
   const [selectedStudentId, setSelectedStudentId] = useState<string>(
     initialStudentId || myStudents[0]?.id || ""
   );
@@ -842,7 +921,7 @@ export default function CertificatePrinter({
       {/* Dynamic Landscape Print CSS injected when printing */}
       <style>{`
         @page {
-          size: A4 landscape;
+          size: ${activePaper.pageCssSize};
           margin: 0;
         }
         @media print {
@@ -881,7 +960,7 @@ export default function CertificatePrinter({
             width: 100% !important;
             height: 100vh !important;
             min-height: 0 !important;
-            max-height: 210mm !important;
+            max-height: ${activePaper.heightMm}mm !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -903,12 +982,12 @@ export default function CertificatePrinter({
             break-after: avoid !important;
           }
           .certificate-page {
-            width: 297mm !important;
-            height: 209.5mm !important;
+            width: ${activePaper.widthMm}mm !important;
+            height: ${activePaper.printHeightMm}mm !important;
             min-height: 0 !important;
             max-width: 100% !important;
             max-height: 100% !important;
-            aspect-ratio: 297 / 210 !important;
+            aspect-ratio: ${activePaper.aspectRatio} !important;
             box-sizing: border-box !important;
             margin: auto !important;
             padding: 0 !important;
@@ -922,14 +1001,14 @@ export default function CertificatePrinter({
             print-color-adjust: exact !important;
           }
 
-          /* Symmetric top/bottom & left/right alignment on A4 landscape */
+          /* Symmetric top/bottom & left/right alignment on ${activePaper.label} landscape */
           .certificate-page .cert-content-container {
             height: 100% !important;
             max-height: 100% !important;
-            padding-top: 9.5mm !important;
-            padding-left: 12mm !important;
-            padding-right: 12mm !important;
-            padding-bottom: 9.5mm !important;
+            padding-top: ${activePaper.paddingYmm}mm !important;
+            padding-left: ${activePaper.paddingXmm}mm !important;
+            padding-right: ${activePaper.paddingXmm}mm !important;
+            padding-bottom: ${activePaper.paddingYmm}mm !important;
             box-sizing: border-box !important;
             display: flex !important;
             flex-direction: column !important;
@@ -973,7 +1052,7 @@ export default function CertificatePrinter({
           .certificate-page .cert-body-center {
             margin-top: auto !important;
             margin-bottom: auto !important;
-            padding-top: 3mm !important;
+            padding-top: ${activePaper.bodyTopMm}mm !important;
             padding-bottom: 1mm !important;
           }
           .certificate-page .cert-title {
@@ -1066,7 +1145,7 @@ export default function CertificatePrinter({
             line-height: 1.15 !important;
           }
           .certificate-page .cert-sig-box {
-            height: 20mm !important;
+            height: ${activePaper.sigBoxMm}mm !important;
           }
           .certificate-page .cert-sig-name {
             font-size: 12pt !important;
@@ -1106,10 +1185,10 @@ export default function CertificatePrinter({
               <Award className="w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-sm font-bold text-white flex items-center gap-2">
+              <h1 className="text-sm font-bold text-white flex items-center gap-2 flex-wrap">
                 Cetak Piagam / Sertifikat Tasmi' Tahfidz
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold">
-                  A4 Landscape
+                  {activePaper.badgeLabel}
                 </span>
               </h1>
               <p className="text-xs text-slate-400">
@@ -1120,7 +1199,27 @@ export default function CertificatePrinter({
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          {/* Quick Paper Size Switcher */}
+          <div className="inline-flex items-center bg-slate-800 border border-slate-700 rounded-lg p-0.5 text-[11px] font-bold">
+            {(["A4", "RA4"] as CertificatePaperSize[]).map((size) => (
+              <button
+                key={size}
+                type="button"
+                onClick={() => handleChangePaperSize(size)}
+                className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                  paperSize === size
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "text-slate-300 hover:text-white"
+                }`}
+                id={`btn-header-paper-${size.toLowerCase()}`}
+                title={PAPER_SIZE_CONFIG[size].dimensionLabel}
+              >
+                {size === "RA4" ? "RA4 (205×295)" : "A4 (210×297)"}
+              </button>
+            ))}
+          </div>
+
           <button
             onClick={() => setShowCustomizer(!showCustomizer)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
@@ -1142,8 +1241,8 @@ export default function CertificatePrinter({
             <Printer className="w-4 h-4" />
             <span>
               {printMode === "single"
-                ? "Cetak Dokumen Sekarang (A4)"
-                : `Cetak Dokumen Sekarang (${batchStudents.length} Santri A4)`}
+                ? `Cetak Dokumen Sekarang (${activePaper.label})`
+                : `Cetak Dokumen Sekarang (${batchStudents.length} Santri ${activePaper.label})`}
             </span>
           </button>
         </div>
@@ -1181,6 +1280,43 @@ export default function CertificatePrinter({
               >
                 <Users className="w-3.5 h-3.5 text-emerald-600" /> Cetak Massal
               </button>
+            </div>
+          </div>
+
+          {/* Paper Size Selector: A4 vs RA4 (205mm x 295mm) */}
+          <div>
+            <label className="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
+              Ukuran Kertas Cetak
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              {(["A4", "RA4"] as CertificatePaperSize[]).map((size) => {
+                const cfg = PAPER_SIZE_CONFIG[size];
+                const isActive = paperSize === size;
+                return (
+                  <button
+                    key={size}
+                    type="button"
+                    onClick={() => handleChangePaperSize(size)}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm ring-1 ring-emerald-500/30"
+                        : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                    }`}
+                    id={`btn-paper-size-${size.toLowerCase()}`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-xs font-extrabold flex items-center gap-1.5">
+                        <FileText className={`w-3.5 h-3.5 ${isActive ? "text-emerald-600" : "text-slate-400"}`} />
+                        {cfg.label}
+                      </span>
+                      {isActive && <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
+                    </div>
+                    <p className="text-[10px] text-slate-500 font-semibold mt-1 leading-tight">
+                      {size === "RA4" ? "L 205mm × T 295mm" : "L 210mm × T 297mm"}
+                    </p>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1447,10 +1583,10 @@ export default function CertificatePrinter({
             {/* Print Precision Tip */}
             <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-[11px] text-emerald-900 space-y-1">
               <p className="font-extrabold flex items-center gap-1.5 text-emerald-800">
-                <Printer className="w-3.5 h-3.5" /> Tips Cetak A4 Presisi:
+                <Printer className="w-3.5 h-3.5" /> Tips Cetak {activePaper.label} Presisi:
               </p>
               <ul className="list-disc pl-4 space-y-0.5 text-emerald-800/90 leading-snug">
-                <li>Ukuran Kertas: <strong>A4</strong> (Landscape)</li>
+                <li>Ukuran Kertas: <strong>{activePaper.tipPaperText}</strong></li>
                 <li>Margin: <strong>Tidak Ada (None)</strong> &bull; Skala: <strong>100%</strong></li>
                 <li>Aktifkan <strong>Borderless / Tanpa Tepi</strong> di pengaturan printer agar jarak bawah sama dengan atas.</li>
               </ul>
@@ -1463,10 +1599,10 @@ export default function CertificatePrinter({
           {/* Certificate Preview Card */}
           <div className="w-full max-w-5xl space-y-4">
             {/* Action Header on Top of Canvas */}
-            <div className="no-print flex items-center justify-between text-white text-xs px-1">
+            <div className="no-print flex items-center justify-between text-white text-xs px-1 flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-emerald-400 flex items-center gap-1.5">
-                  <Eye className="w-3.5 h-3.5" /> Pratinjau Piagam (Sesuai Aslinya)
+                  <Eye className="w-3.5 h-3.5" /> Pratinjau Piagam ({activePaper.badgeLabel})
                 </span>
                 {printMode === "batch" && (
                   <span className="text-slate-400">
@@ -1482,7 +1618,7 @@ export default function CertificatePrinter({
                   id="btn-print-action-preview"
                 >
                   <Printer className="w-4 h-4" />
-                  <span>Cetak Dokumen Sekarang (A4)</span>
+                  <span>Cetak Dokumen Sekarang ({activePaper.label})</span>
                 </button>
               </div>
             </div>
@@ -1490,7 +1626,7 @@ export default function CertificatePrinter({
             {/* LIVE SCREEN PREVIEW */}
             <div className="no-print rounded-xl overflow-hidden shadow-2xl border border-slate-700 bg-white">
               {activeStudent ? (
-                <CertificateDocument data={buildCertData(activeStudent)} />
+                <CertificateDocument data={buildCertData(activeStudent)} paperSize={paperSize} />
               ) : (
                 <div className="p-12 text-center text-slate-400">
                   <Award className="w-12 h-12 mx-auto mb-3 opacity-40 text-emerald-500" />
@@ -1508,7 +1644,7 @@ export default function CertificatePrinter({
         {printMode === "single" ? (
           activeStudent ? (
             <div className="certificate-print-page">
-              <CertificateDocument data={buildCertData(activeStudent)} />
+              <CertificateDocument data={buildCertData(activeStudent)} paperSize={paperSize} />
             </div>
           ) : null
         ) : (
@@ -1517,7 +1653,7 @@ export default function CertificatePrinter({
               key={student.id}
               className={`certificate-print-page ${idx < batchStudents.length - 1 ? "print-page-break" : ""}`}
             >
-              <CertificateDocument data={buildCertData(student)} />
+              <CertificateDocument data={buildCertData(student)} paperSize={paperSize} />
             </div>
           ))
         )}
